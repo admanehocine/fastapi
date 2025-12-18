@@ -1,0 +1,30 @@
+services:
+  employee-service-api-free:
+    image: lotfihocini/employee-image-api-free:latest
+    container_name: employee-service-api-free
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=192.168.1.163
+      - PORT=3306
+      - DB_NAME=employees_db
+      - DB_USER=employee_user
+      - DB_PASSWORD=employee_user
+    volumes: 
+      - vol_free:/app
+  employee-service-api-with-auth:
+    image: lotfihocini/employee-image-api-with-auth:latest
+    container_name: employee-service-api-with-auth
+    ports:
+      - "8001:8001"
+    environment:
+      - HOST=192.168.1.163
+      - PORT=3306
+      - DB_NAME=employees_db
+      - DB_USER=employee_user
+      - DB_PASSWORD=employee_user
+    volumes: 
+      - vol_with_auth:/app
+volumes:
+  vol_free:
+  vol_with_auth:
